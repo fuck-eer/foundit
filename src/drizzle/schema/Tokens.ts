@@ -9,6 +9,7 @@ export const TokenTable = pgTable("tokens", {
 	qrCode: uuid().references(() => QRCodeTable.id, {
 		onDelete: "cascade",
 	}),
+	//TODO: Have a founderId field as well here later
 	token: text().notNull(),
 	isUsed: boolean().default(false),
 	chatCreated: boolean().default(false),

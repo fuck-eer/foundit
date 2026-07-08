@@ -7,12 +7,14 @@ type Props = { className?: string };
 const Logo = ({ className }: Props) => {
 	return (
 		<motion.div
+			layoutId='logo'
 			animate={{
 				opacity: [0, 1],
 				translateX: [-20, 0],
 				filter: ["blur(4px)", "blur(0px)"],
 				transition: { duration: 0.3, ease: "easeOut" },
 			}}
+			exit={{ opacity: 0, translateX: -70, filter: "blur(4px)" }}
 			className={cn("flex items-center gap-2", className)}
 		>
 			<Box

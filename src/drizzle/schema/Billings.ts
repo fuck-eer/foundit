@@ -16,19 +16,24 @@ export const BillingTable = pgTable("billings", {
 	id,
 	createdAt,
 	updatedAt,
-	userId: uuid().references(() => UserTable.id, { onDelete: "cascade" }),
-	deliveryCharge: real().default(0).notNull(),
-	platformFeee: real().default(0).notNull(),
+	ownerId: uuid().references(() => UserTable.id, { onDelete: "no action" }),
+	founderId: uuid().references(() => UserTable.id, { onDelete: "no action" }),
+	deliveryCharge: real().default(30).notNull(),
+	platformFee: real().default(4).notNull(),
 	tax: real().default(0).notNull(),
-	rewardAmount: real().default(0).notNull(),
+	rewardAmount: real().default(50).notNull(),
 	paymentMethod: paymentModeEnum().default("upi").notNull(),
 	paymentStatus: paymentStatusEnum().default("pending").notNull(),
-	transactionId: text().unique().notNull(),
+	transactionId: text().unique(),
 });
 
 export const BillingRelations = relations(BillingTable, ({ one }) => ({
-	user: one(UserTable, {
-		fields: [BillingTable.userId],
+	owner: one(UserTable, {
+		fields: [BillingTable.ownerId],
+		references: [UserTable.id],
+	}),
+	founder: one(UserTable, {
+		fields: [BillingTable.founderId],
 		references: [UserTable.id],
 	}),
 	return: one(ReturnsTable, {

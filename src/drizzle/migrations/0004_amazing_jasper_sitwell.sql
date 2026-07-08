@@ -1,0 +1,1 @@
+ALTER TYPE "public"."chat_step" ADD VALUE 'initiate_delivery' BEFORE 'return_initiated';

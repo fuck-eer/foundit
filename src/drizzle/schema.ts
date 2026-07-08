@@ -4,5 +4,6 @@ export * from "./schema/ChatSessions";
 export * from "./schema/Messages";
 export * from "./schema/QRcodes";
 export * from "./schema/Returns";
+export * from "./schema/ShiprocketTokens";
 export * from "./schema/Tokens";
 export * from "./schema/Users";

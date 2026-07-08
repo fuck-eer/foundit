@@ -12,6 +12,21 @@ export const chatSessionStatusEnum = pgEnum(
 	ChatSessionStatus
 );
 
+// Chat step enum for state machine
+export const ChatSteps = [
+	"awaiting_owner_response",
+	"owner_rejected",
+	"awaiting_founder_address",
+	"awaiting_owner_address",
+	"initiate_delivery",
+	"confirming_delivery", // New step: Shiprocket serviceability check & order creation in progress
+	"return_initiated",
+	"return_completed",
+	"return_cancelled",
+] as const;
+export type ChatStep = (typeof ChatSteps)[number];
+export const chatStepEnum = pgEnum("chat_step", ChatSteps);
+
 export const ChatSessionTable = pgTable("chatSessions", {
 	id,
 	createdAt,
@@ -26,6 +41,7 @@ export const ChatSessionTable = pgTable("chatSessions", {
 		onDelete: "cascade",
 	}),
 	status: chatSessionStatusEnum().default("initiated").notNull(),
+	currentStep: chatStepEnum().default("awaiting_owner_response").notNull(),
 	startedAt: timestamp({ withTimezone: true }),
 	completedAt: timestamp({ withTimezone: true }),
 });

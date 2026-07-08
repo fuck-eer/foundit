@@ -35,11 +35,24 @@
 	--color-secondary: var(--secondary);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-primary: var(--primary);
+	--color-dark-gray: var(--dark-gray);
+	--color-primary-950: var(--primary-950);
+	--color-primary-900: var(--primary-900);
+	--color-primary-800: var(--primary-800);
+	--color-primary-700: var(--primary-700);
+	--color-primary-600: var(--primary-600);
+	--color-primary-500: var(--primary-500);
+	--color-primary-400: var(--primary-400);
+	--color-primary-300: var(--primary-300);
+	--color-primary-200: var(--primary-200);
+	--color-primary-100: var(--primary-100);
+	--color-primary-50: var(--primary-50);
+	--color-primary-muted: var(--primary-muted);
 	--color-popover-foreground: var(--popover-foreground);
 	--color-popover: var(--popover);
 	--color-card-foreground: var(--card-foreground);
 	--color-card: var(--card);
-	--radius-sm: calc(var(--radius) - 4px);
+	---sm-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
@@ -47,13 +60,26 @@
 
 :root {
 	--radius: 0.625rem;
+	--dark-gray: #111111;
 	--background: #151515;
-	--foreground: #0c0a09;
+	--foreground: #e6e6e6;
 	--card: #ffffff;
 	--card-foreground: #0c0a09;
 	--popover: #ffffff;
 	--popover-foreground: #0c0a09;
 	--primary: #fe7d5b;
+	--primary-50: #fff5f2;
+	--primary-100: #ffe9e2;
+	--primary-200: #ffd0c4;
+	--primary-300: #ffb0a0;
+	--primary-400: #fe9078;
+	--primary-500: #fe7d5b;
+	--primary-600: #f85a35;
+	--primary-700: #e43e1f;
+	--primary-800: #bc301a;
+	--primary-900: #9b2b1b;
+	--primary-950: #54130b;
+	--primary-muted: #984b36;
 	--primary-foreground: #fafaf9;
 	--secondary: #f5f5f4;
 	--secondary-foreground: #1c1917;
@@ -65,11 +91,11 @@
 	--border: #e7e5e4;
 	--input: #e7e5e4;
 	--ring: #a6a09b;
-	--chart-1: #f54900;
-	--chart-2: #009689;
-	--chart-3: #104e64;
-	--chart-4: #ffb900;
-	--chart-5: #fe9a00;
+	--chart-1: #1447e6;
+	--chart-2: #14ae5c;
+	--chart-3: #fe9a00;
+	--chart-4: #ad46ff;
+	--chart-5: #ff2056;
 	--sidebar: #fafaf9;
 	--sidebar-foreground: #0c0a09;
 	--sidebar-primary: #1c1917;
@@ -128,7 +154,10 @@
 }
 
 @utility mainRadialGradient {
-	@apply text-2xl;
+	@apply bg-radial-[circle_at_50%_50%] from-primary/15 from-0% to-primary-muted/10 to-100%;
+}
+@utility sectionRadialGradient {
+	@apply bg-radial-[circle_at_50%_50%] from-muted/40 from-0% to-background/40 to-100%;
 }
 @utility backRadialGradient {
 	@apply bg-radial-[circle_at_50%_15%] from-background from-0% to-black to-50%;
@@ -136,4 +165,115 @@
 
 @utility textInnerShadow {
 	@apply text-shadow-[0px_-1px_1px_rgba(255,255,255,0.25),0px_1px__rgba(0,0,0,0.25)];
+}
+
+@utility avatarShadowOwnedChat {
+	@apply shadow-[0px_0px_0px_2px_var(--background),0px_0px_0px_4px_color-mix(in_srgb,var(--primary)_50%,transparent)] hover:shadow-[0px_0px_0px_3px_var(--background),0px_0px_0px_5px_var(--primary)];
+}
+@utility avatarShadowFoundChat {
+	@apply shadow-[0px_0px_0px_2px_var(--background),0px_0px_0px_4px_color-mix(in_srgb,var(--chart-4)_50%,transparent)] hover:shadow-[0px_0px_0px_3px_var(--background),0px_0px_0px_5px_var(--chart-4)];
+}
+
+@utility gradientBorder {
+	@apply relative z-0 overflow-visible before:content-[''] before:absolute before:inset-0 before:p-[1px] before:bg-linear-[135deg] before:from-primary before:to-primary/0 before:rounded-[inherit] before:[mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] before:pointer-events-none before:-z-1;
+
+	&::before {
+		mask-composite: exclude;
+	}
+}
+
+@utility sectionBorder {
+	@apply before:bg-linear-[135deg] before:from-white/30 before:to-muted/0 before:to-10%;
+}
+@utility sectionBorder {
+	@apply before:bg-linear-[135deg] before:from-white/35 before:to-muted/0 before:to-10% hover:before:from-white/40;
+}
+@utility leftNavBorder {
+	@apply before:bg-linear-[140deg] before:from-muted before:to-muted/5 before:to-50% hover:before:to-muted/20;
+}
+
+@utility signalPulseBorder1 {
+	@apply before:bg-linear-[-90deg] before:from-primary/60 before:to-primary/0 before:to-20%;
+}
+@utility signalPulseBorder2 {
+	@apply before:bg-linear-[-90deg] before:from-primary/60 before:to-primary/0 before:to-30%;
+}
+@utility signalPulseBorder3 {
+	@apply before:bg-linear-[-90deg] before:from-primary/60 before:to-primary/0 before:to-40%;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar {
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none; /* Chrome, Safari and Opera */
+}
+
+/* Google Places Autocomplete Dropdown Styling */
+.pac-container {
+	background-color: var(--background);
+	border: 1px solid var(--muted);
+	border-radius: var(--radius-md);
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4),
+		0 8px 10px -6px rgba(0, 0, 0, 0.3);
+	margin-top: 4px;
+	font-family: var(--font-poppins), sans-serif;
+	width: 400px !important;
+	z-index: 9999 !important; /* Max z-index to ensure it's always on top of dialogs/modals */
+	pointer-events: auto !important;
+}
+
+.pac-container::after {
+	/* Hide "powered by Google" or style it */
+	display: none;
+	background-image: none !important;
+	padding: 8px 12px;
+	color: var(--muted-foreground);
+	font-size: 10px;
+}
+
+.pac-item {
+	padding: 12px 16px;
+	border-top: 1px solid var(--muted);
+	color: var(--foreground);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	transition: background-color 0.15s ease;
+}
+
+.pac-item:first-child {
+	border-top: none;
+}
+
+.pac-item:hover,
+.pac-item-selected {
+	background-color: var(--muted);
+}
+
+.pac-icon {
+	/* Location pin icon */
+	filter: invert(1) brightness(0.7);
+	margin-right: 4px;
+}
+
+.pac-item-query {
+	color: var(--foreground);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.pac-matched {
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.pac-item > span:last-child {
+	/* Secondary text (city, country) */
+	color: var(--muted-foreground);
+	font-size: 13px;
 }

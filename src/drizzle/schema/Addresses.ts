@@ -1,4 +1,11 @@
-import { boolean, pgTable, text, uuid } from "drizzle-orm/pg-core";
+import {
+	boolean,
+	doublePrecision,
+	pgTable,
+	text,
+	timestamp,
+	uuid,
+} from "drizzle-orm/pg-core";
 import { createdAt, id, updatedAt } from "../schemaHelper";
 import { UserTable } from "./Users";
 import { relations } from "drizzle-orm/relations";
@@ -17,7 +24,14 @@ export const AddressTable = pgTable("addresses", {
 	postalCode: text().notNull(),
 	country: text().notNull(),
 	isDefault: boolean().default(false),
-	label: text(), // e.g., Home, Work
+	label: text(), // e.g., Home, Work, Custom
+	// Google Maps integration fields
+	latitude: doublePrecision(),
+	longitude: doublePrecision(),
+	formattedAddress: text(), // Full formatted address from Google
+	placeId: text(), // Google Place ID for reference
+	// Soft delete
+	deletedAt: timestamp({ withTimezone: true }),
 });
 
 export const AddressRelations = relations(AddressTable, ({ one }) => ({
